@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Branch Name Helper",
+  "version": "1.0",
+  "description": "Generate git branch names from Jira and GitHub issues",
+  "permissions": ["activeTab"],
+  "host_permissions": [
+    "https://*.atlassian.net/*",
+    "https://github.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.atlassian.net/browse/*",
+        "https://github.com/*/issues/*"
+      ],
+      "js": ["content.js"]
+    }
+  ]
+}
